@@ -1,0 +1,41 @@
+# Docker Compose for External Knowledge Base API
+# Run alongside main Dify deployment
+
+version: '3.8'
+
+services:
+  external-knowledge-api:
+    container_name: dify-external-kb-api
+    image: python:3.11-slim
+    restart: unless-stopped
+    ports:
+      - "5555:5555"
+    environment:
+      - EXTERNAL_KB_API_KEY=${EXTERNAL_KB_API_KEY:-sk-oracle-kb-default}
+      - ORACLE_USER=${ORACLE_USER:-ADMIN}
+      - ORACLE_PASSWORD=${ORACLE_PASSWORD}
+      - ORACLE_DSN=${ORACLE_DSN:-mainbase_medium}
+      - ORACLE_WALLET_LOCATION=/app/wallet
+      - ORACLE_WALLET_PASSWORD=${ORACLE_WALLET_PASSWORD}
+      - PYTHONUNBUFFERED=1
+    volumes:
+      - ./external_knowledge_api.py:/app/api.py
+      - ./volumes/wallet:/app/wallet:ro
+      - ./requirements-external.txt:/app/requirements.txt
+    working_dir: /app
+    command: >
+      sh -c "pip install --no-cache-dir -r requirements.txt &&
+             python api.py"
+    networks:
+      - dify
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5555/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+networks:
+  dify:
+    external: true
+    name: docker_default  # Use Dify's network

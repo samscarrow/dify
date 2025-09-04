@@ -1,0 +1,36 @@
+Dify Platform Architecture
+
+Overview
+Dify is a comprehensive LLM application development platform that combines workflow orchestration, RAG pipelines, and agent capabilities. The platform uses a dual-database architecture with PostgreSQL for application data and specialized vector stores for embeddings.
+
+Core Components
+
+1. API Backend (Flask)
+   - RESTful API endpoints for application management
+   - Workflow execution engine
+   - Agent orchestration system
+   - Model management interface
+
+2. Vector Store Integration
+   - Supports multiple vector databases (Oracle, Weaviate, Qdrant, Pinecone)
+   - Automatic document chunking and embedding generation
+   - Hybrid search capabilities
+   - Configurable retrieval strategies
+
+3. Document Processing Pipeline
+   - PDF, Word, HTML, and plain text support
+   - Automatic text extraction and cleaning
+   - Smart chunking with overlap for context preservation
+   - Metadata extraction and indexing
+
+4. RAG Implementation
+   - Context-aware retrieval
+   - Reranking algorithms for relevance optimization
+   - Dynamic context window management
+   - Multi-document reasoning capabilities
+
+Best Practices
+- Use high-quality indexing for production workloads
+- Configure appropriate chunk sizes (500-1000 tokens recommended)
+- Enable hybrid search for better accuracy
+- Implement proper access controls for sensitive documents

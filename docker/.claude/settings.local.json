@@ -1,0 +1,31 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(docker compose:*)",
+      "Bash(docker exec:*)",
+      "Bash(echo:*)",
+      "Read(/C:\\Users\\sscar\\claude-workspace\\tools\\dify\\docker/**)",
+      "Read(/C:\\Users\\sscar\\claude-workspace\\tools\\dify\\docker/**)",
+      "Bash(op:*)",
+      "Bash(curl:*)",
+      "Bash(docker run:*)",
+      "Bash(gcloud sql users set-password:*)",
+      "mcp__context7__resolve-library-id",
+      "mcp__context7__get-library-docs",
+      "Bash(docker cp:*)",
+      "Bash(docker restart:*)",
+      "Read(/C:\\Users\\sscar\\claude-workspace\\tools\\dify\\docker/**)",
+      "Bash(docker port:*)",
+      "WebFetch(domain:docs.dify.ai)",
+      "Read(/C:\\Users\\sscar\\claude-workspace\\tools\\dify\\api/**)",
+      "Read(/C:\\Users\\sscar\\claude-workspace\\tools\\dify\\api\\libs/**)",
+      "Read(/C:\\Users\\sscar\\claude-workspace\\tools\\dify\\api\\models/**)",
+      "Read(/C:\\Users\\sscar\\claude-workspace\\tools\\dify\\docker/**)",
+      "Bash(docker:*)",
+      "Read(/C:\\Users\\sscar\\claude-workspace\\corpus/**)",
+      "Read(/C:\\Users\\sscar\\claude-workspace\\tools\\dify\\docker/**)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

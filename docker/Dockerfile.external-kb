@@ -1,0 +1,24 @@
+FROM python:3.11-slim
+
+# No system dependencies needed for thin mode!
+
+# Install Python packages including oracledb for thin mode
+RUN pip install --no-cache-dir \
+    Flask==3.0.0 \
+    flask-cors==4.0.0 \
+    oracledb \
+    numpy \
+    requests \
+    python-dotenv \
+    PyPDF2 \
+    python-docx \
+    docx2txt
+
+WORKDIR /app
+
+# Copy application files
+COPY external_knowledge_api.py /app/api.py
+COPY corpus_to_oracle.py /app/corpus_to_oracle.py
+
+# Run the API
+CMD ["python", "api.py"]

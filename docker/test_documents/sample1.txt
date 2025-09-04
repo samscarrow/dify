@@ -1,0 +1,22 @@
+Oracle Vector Store Integration Guide
+
+Introduction
+This document demonstrates how Dify integrates with Oracle Autonomous Database for vector storage and retrieval. The Oracle vector store provides high-performance similarity search capabilities for RAG (Retrieval Augmented Generation) applications.
+
+Key Features
+- Native vector data type support in Oracle 23ai
+- High-dimensional vector indexing
+- Hybrid search combining vector similarity and keyword matching
+- Scalable architecture for enterprise workloads
+
+Vector Storage Architecture
+Oracle stores embeddings as native vector types, allowing efficient similarity searches using cosine distance, Euclidean distance, or dot product metrics. The integration supports various embedding models including OpenAI's text-embedding-ada-002 and custom models.
+
+Performance Optimization
+The Oracle vector store uses HNSW (Hierarchical Navigable Small World) indexing for approximate nearest neighbor searches, providing sub-linear query times even with millions of vectors. This makes it suitable for large-scale knowledge bases and document repositories.
+
+Integration Benefits
+- Enterprise-grade security with wallet-based authentication
+- Built-in backup and recovery capabilities
+- Multi-tenant support for SaaS applications
+- Integration with Oracle's AI and ML services
